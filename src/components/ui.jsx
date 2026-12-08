@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Icon from './Icon'
 
@@ -83,6 +84,8 @@ export function Tag({ tone = 'green', children }) {
 
 // Browser window frame around a screenshot
 export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', className = '', children }) {
+  const [failed, setFailed] = useState(null)
+  const broken = src && failed === src
   return (
     <div className={`overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-lift ${className}`}>
       <div className="flex items-center gap-1.5 border-b border-line bg-slate-50 px-3.5 py-2.5">
@@ -92,7 +95,11 @@ export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', classN
           {url}
         </div>
       </div>
-      {src ? <img src={src} alt={alt} loading="lazy" className="block w-full" /> : children}
+      {broken ? (
+        <div className="grid aspect-[16/9] place-items-center bg-slate-50 text-center">
+          <div><Icon name="dashboard" className="mx-auto h-10 w-10 text-slate-300" /><p className="mt-3 text-sm font-semibold text-slate-400">{alt} screen coming soon</p></div>
+        </div>
+      ) : src ? <img src={src} alt={alt} loading="lazy" onError={() => setFailed(src)} className="block w-full" /> : children}
     </div>
   )
 }

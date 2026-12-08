@@ -9,7 +9,6 @@ export const nav = [
   { label: 'Why Beas', href: '#why' },
   { label: 'Modules', href: '#modules' },
   { label: 'Product Tour', href: '#tour' },
-  { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ]
 
@@ -100,6 +99,8 @@ export const tour = [
   { id: 'pl', label: 'Profit & Loss', icon: 'trend', src: '/screens/profit-loss.webp', caption: 'Gross sales, COGS, gross profit, net profit and margins — export to PDF or Excel.' },
   { id: 'bs', label: 'Balance Sheet', icon: 'sliders', src: '/screens/balance.webp', caption: 'Assets, liabilities and equity by account code, as of any date.' },
   { id: 'att', label: 'Attendance', icon: 'cal', src: '/screens/attendance.webp', caption: 'Present, on leave, week off, check-in time and late marks for every staff member.' },
+  { id: 'invoices', label: 'Invoicing', icon: 'invoice', src: '/screens/invoices.webp', caption: 'GST-ready invoices with payment status, due dates and online payment links for customers.' },
+  { id: 'reports', label: 'Reports', icon: 'chart', src: '/screens/reports.webp', caption: 'Sales, purchase, expense, stock and GST reports — filter by date and export to PDF or Excel.' },
   { id: 'roles', label: 'Roles & Permissions', icon: 'shield', src: '/screens/roles.webp', caption: 'Accountant, Delivery Partner and Sales Officer roles with module-level access and data scope.' },
   { id: 'theme', label: 'Appearance & Branding', icon: 'palette', src: '/screens/theme.webp', caption: 'Light or dark mode, background image and your own accent colour — with live preview.' },
 ]
@@ -145,25 +146,6 @@ export const compareRows = [
   ['P&L, Balance Sheet, Cash Flow, GST sheet', 'yes', 'no', 'yes'],
 ]
 
-// Taken from the Plans page in the app. TODO: confirm these before going live.
-export const plans = [
-  {
-    name: 'Free', desc: 'Try Beas Suite with no cost', price: '₹0', old: null, limits: '1 user · 1 warehouse · 50 orders/month',
-    features: ['1 Admin User', '1 Warehouse', 'Customers & Core CRM', 'Core ERP', 'Orders & Deliveries', 'Invoice Management', 'Basic Reports', 'Unlimited storage'],
-    cta: 'Start for Free', style: 'ghost',
-  },
-  {
-    name: 'Basic', desc: 'For a single shop or small team', price: '₹499', old: '₹799', limits: '1 user · 1 warehouse · 1,000 orders/month',
-    features: ['Everything in Free', '1,000 orders every month', 'Customers & Core CRM', 'Core ERP', 'Orders & Deliveries', 'Invoice Management', 'Basic Reports'],
-    cta: 'Choose Basic', style: 'navy',
-  },
-  {
-    name: 'Enterprise', desc: 'For growing distributors & teams', price: '₹599', old: '₹1,499', popular: true, limits: 'Unlimited users · Unlimited warehouses · Unlimited orders',
-    features: ['Unlimited Users', 'Unlimited Warehouses', 'Customers, Leads & Quotations', 'Orders, Deliveries & Vehicle Tracking', 'Advanced Financial Reports incl. Balance Sheet', 'Employee Management', 'Unlimited storage'],
-    cta: 'Choose Enterprise', style: 'brand',
-  },
-]
-
 export const faqs = [
   { q: 'What is Beas Suite?', a: 'Beas Suite is a cloud business app with CRM, ERP, Sales & Delivery Management, Finance Management, Invoice Management and Employee Management. You run sales, stock, money and people from one login.' },
   { q: 'How do I convert a lead into a customer?', a: "Open the lead and use the convert action. This creates a linked customer record from the lead's details. The lead stays in your Leads list with its full history." },
@@ -173,12 +155,11 @@ export const faqs = [
   { q: 'How do online invoice payments work?', a: 'If you connect Razorpay (Settings → Online Payments), you can send a customer a payment link from an invoice, and it is marked paid automatically once they pay.' },
   { q: 'Can staff see all organization data?', a: 'Not necessarily. Data visibility can be scoped by role, so a Sales Officer or Delivery Partner may only see their own leads or deliveries.' },
   { q: 'Can I use my own colours and theme?', a: 'Yes. From Appearance & Branding, Admins can turn on a custom theme with colours, dark mode and an optional background image. It applies to everyone in your organization.' },
-  { q: 'How do I upgrade my plan?', a: 'Go to Plans, choose a plan and pay online, or send an upgrade request. Billing History lists all your past subscription payments.' },
 ]
 
 export const footerCols = [
   { title: 'Product', links: [['CRM', '#modules'], ['ERP & Inventory', '#modules'], ['Sales & Delivery', '#modules'], ['Finance Management', '#modules'], ['Employee Management', '#modules']] },
   { title: 'Solutions', links: [['Distributors', '#industries'], ['Retail', '#industries'], ['Manufacturing', '#industries'], ['Logistics', '#industries']] },
-  { title: 'Company', links: [['Pricing', '#pricing'], ['Help & FAQ', '#faq'], ['Login', APP_URL], ['Contact', `mailto:${CONTACT_EMAIL}`]] },
+  { title: 'Company', links: [['Help & FAQ', '#faq'], ['Login', APP_URL], ['Contact', `mailto:${CONTACT_EMAIL}`]] },
   { title: 'Legal', links: [['Terms & Conditions', '#'], ['Privacy Policy', '#'], ['View All Policies', '#']] },
 ]

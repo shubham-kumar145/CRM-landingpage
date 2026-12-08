@@ -4,7 +4,7 @@ import Icon from './Icon'
 import { BrowserFrame, Button, GradText, Reveal, SectionHead, Stagger, StaggerItem } from './ui'
 import {
   industriesStrip, stats, dayTimeline, flow, appModules, tour, smarts, roles, industries,
-  compareRows, plans, faqs, APP_URL, SIGNUP_URL, CONTACT_EMAIL,
+  compareRows, faqs, APP_URL, SIGNUP_URL, CONTACT_EMAIL,
 } from '../data/content'
 
 /* ---------- Marquee strip ---------- */
@@ -281,38 +281,6 @@ export function Compare() {
             </tbody>
           </table>
         </Reveal>
-      </div>
-    </section>
-  )
-}
-
-/* ---------- Pricing ---------- */
-export function Pricing() {
-  return (
-    <section id="pricing" className="scroll-mt-20 py-20 lg:py-24">
-      <div className="container-x">
-        <SectionHead eyebrow="Plans" title={<>Simple plans that <GradText>grow with you</GradText></>}
-          text="Start free. Upgrade only when your business needs more. All prices are per month." />
-        <Stagger className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
-          {plans.map((p) => (
-            <StaggerItem key={p.name}
-              className={`relative flex flex-col rounded-3xl bg-white p-8 transition duration-300 hover:-translate-y-2 ${p.popular ? 'border-2 border-brand shadow-lift' : 'border border-line hover:shadow-card'}`}>
-              {p.popular && <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 animate-shine rounded-full bg-gradient-to-r from-brand via-rose-600 to-brand bg-[length:200%_auto] px-3.5 py-1.5 text-xs font-black tracking-wide text-white">MOST POPULAR</span>}
-              <h4 className="text-xl font-extrabold text-navy">{p.name}</h4>
-              <p className="mb-5 mt-1.5 text-[14.5px] text-muted">{p.desc}</p>
-              <div className="flex items-end gap-2">
-                <span className="text-4xl font-black text-navy">{p.price}</span>
-                {p.old && <span className="mb-1 text-lg font-bold text-slate-400 line-through">{p.old}</span>}
-                <small className="mb-1.5 text-[15px] font-semibold text-muted">/month</small>
-              </div>
-              <p className="mt-2 text-[13px] font-semibold text-brand">{p.limits}</p>
-              <ul className="my-7 grid flex-1 content-start gap-3">
-                {p.features.map((f) => <li key={f} className="flex gap-2.5 text-[14.5px] text-slate-700"><Icon name="check" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-emerald-500" />{f}</li>)}
-              </ul>
-              <Button href={SIGNUP_URL} variant={p.style}>{p.cta}</Button>
-            </StaggerItem>
-          ))}
-        </Stagger>
       </div>
     </section>
   )

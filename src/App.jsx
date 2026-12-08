@@ -3,7 +3,7 @@ import Hero from './components/Hero'
 import Why from './components/Why'
 import {
   Strip, Stats, DayTimeline, Flow, AllModules, Tour, Smarts, Roles,
-  Industries, Compare, Pricing, FAQ, CTA,
+  Industries, Compare, FAQ, CTA,
 } from './components/Sections'
 import Footer from './components/Footer'
 
@@ -24,7 +24,6 @@ export default function App() {
         <Roles />
         <Industries />
         <Compare />
-        <Pricing />
         <FAQ />
         <CTA />
       </main>
