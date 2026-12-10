@@ -35,7 +35,9 @@ const paths = {
   heart: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.6 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  phone: <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
+  devices: <><rect x="2.5" y="4" width="14" height="10" rx="1.5" /><path d="M1.5 17h12" /><rect x="16" y="8" width="6" height="12" rx="1.5" /><path d="M18.5 17.5h1" /></>,
 }
 
 export default function Icon({ name, className = 'w-5 h-5', strokeWidth = 2 }) {
@@ -47,14 +49,7 @@ export default function Icon({ name, className = 'w-5 h-5', strokeWidth = 2 }) {
   )
 }
 
-export function LogoMark({ className = 'w-10 h-10' }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <path d="M32 34C22 10 6 14 8 28s18 10 24 6z" fill="#38bdf8" />
-      <path d="M32 34C42 10 58 14 56 28s-18 10-24 6z" fill="#f97316" />
-      <path d="M32 34c-8 8-18 16-10 22s10-14 10-22z" fill="#10b981" />
-      <path d="M32 34c8 8 18 16 10 22s-10-14-10-22z" fill="#e11d48" />
-      <circle cx="32" cy="33" r="3" fill="#6c4ee3" />
-    </svg>
-  )
+// Beas Suite cloud + butterfly mark (transparent PNG, ~1.6:1)
+export function LogoMark({ className = 'h-9 w-auto' }) {
+  return <img src="/logo-mark.png" alt="" aria-hidden="true" width="160" height="100" className={`object-contain ${className}`} />
 }

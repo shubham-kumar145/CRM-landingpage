@@ -82,6 +82,20 @@ export function Tag({ tone = 'green', children }) {
   return <span className={`w-max rounded-full px-2.5 py-0.5 text-[11.5px] font-bold ${t}`}>{children}</span>
 }
 
+// Phone frame around a mobile screenshot (screens are ~1080x2220)
+export function PhoneFrame({ src, alt, className = '', eager = false }) {
+  return (
+    <div className={`relative rounded-[2.2rem] bg-navy p-[7px] shadow-[0_40px_70px_-25px_rgba(11,20,55,.55)] ring-1 ring-slate-900/10 ${className}`}>
+      <span className="absolute -left-[3px] top-[18%] h-10 w-[3px] rounded-l bg-navy-2" />
+      <span className="absolute -left-[3px] top-[28%] h-14 w-[3px] rounded-l bg-navy-2" />
+      <span className="absolute -right-[3px] top-[22%] h-16 w-[3px] rounded-r bg-navy-2" />
+      <div className="relative aspect-[1080/2220] overflow-hidden rounded-[1.8rem] bg-white">
+        <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} draggable="false" className="h-full w-full select-none object-cover object-top" />
+      </div>
+    </div>
+  )
+}
+
 // Browser window frame around a screenshot
 export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', className = '', children }) {
   const [failed, setFailed] = useState(null)

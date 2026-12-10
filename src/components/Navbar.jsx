@@ -7,7 +7,7 @@ import { nav, APP_URL, SIGNUP_URL } from '../data/content'
 export function Logo({ light = false }) {
   return (
     <a href="#" className="flex flex-col items-center leading-none" aria-label="Beas Suite home">
-      <LogoMark className="h-9 w-9" />
+      <LogoMark className="h-9 w-auto" />
       <span className={`mt-0.5 text-[13px] font-extrabold tracking-wide ${light ? 'text-white' : 'text-navy'}`}>
         BEAS <span className={`font-medium ${light ? 'text-slate-300' : 'text-muted'}`}>Suite</span>
       </span>

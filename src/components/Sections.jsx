@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView } from 'framer-motion'
 import Icon from './Icon'
+import ZoomShot from './ZoomShot'
 import { BrowserFrame, Button, GradText, Reveal, SectionHead, Stagger, StaggerItem } from './ui'
 import {
   industriesStrip, stats, dayTimeline, flow, appModules, tour, smarts, roles, industries,
@@ -149,7 +150,10 @@ export function AllModules() {
 /* ---------- Product tour with real screenshots ---------- */
 export function Tour() {
   const [active, setActive] = useState(0)
+  const [spot, setSpot] = useState(null)
   const cur = tour[active]
+  const curSpot = spot != null && cur.spots ? cur.spots[spot] : null
+  const pick = (i) => { setActive(i); setSpot(null) }
   return (
     <section id="tour" className="relative scroll-mt-20 overflow-hidden bg-navy py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-40 top-10 h-[460px] w-[460px] animate-blob rounded-full bg-brand/30 blur-3xl" />
@@ -159,7 +163,7 @@ export function Tour() {
           text="These are real screens from the app. Click a tab to look around." />
         <div className="mt-10 flex flex-wrap justify-center gap-2.5">
           {tour.map((t, i) => (
-            <button key={t.id} onClick={() => setActive(i)}
+            <button key={t.id} onClick={() => pick(i)}
               className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-bold transition ${i === active ? 'text-navy' : 'text-slate-300 hover:text-white'}`}>
               {i === active && <motion.span layoutId="tourPill" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
               <Icon name={t.icon} className="relative h-[18px] w-[18px]" /><span className="relative">{t.label}</span>
@@ -170,8 +174,25 @@ export function Tour() {
           <AnimatePresence mode="wait">
             <motion.div key={cur.id} initial={{ opacity: 0, y: 30, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="[perspective:1200px]">
-              <BrowserFrame src={cur.src} alt={cur.label} url={`crm-saas.asynk.in/admin/${cur.id}`} className="border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]" />
-              <p className="mt-6 text-center text-lg text-slate-300">{cur.caption}</p>
+              {cur.spots && (
+                <p className="mb-4 flex items-center justify-center gap-2 text-[14.5px] font-semibold text-violet-200">
+                  <span className="relative flex h-2.5 w-2.5"><span className="absolute h-full w-full animate-ping rounded-full bg-brand-light opacity-70" /><span className="h-2.5 w-2.5 rounded-full bg-brand-light" /></span>
+                  Hover over or tap any highlighted part of the screen to zoom in
+                </p>
+              )}
+              <BrowserFrame src={cur.spots ? undefined : cur.src} alt={cur.label} url={`crm-saas.asynk.in/admin/${cur.id}`} className="border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]">
+                {cur.spots && (
+                  <ZoomShot src={cur.src} alt={cur.label} size={cur.size} spots={cur.spots} maxScale={cur.maxScale}
+                    active={spot} onChange={setSpot} />
+                )}
+              </BrowserFrame>
+              <div className="mt-6 min-h-[64px] text-center">
+                {curSpot ? (
+                  <p className="text-lg text-slate-300"><b className="text-white">{curSpot.title}:</b> {curSpot.text}</p>
+                ) : (
+                  <p className="text-lg text-slate-300">{cur.caption}</p>
+                )}
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>

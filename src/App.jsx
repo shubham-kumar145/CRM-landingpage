@@ -1,6 +1,8 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Why from './components/Why'
+import Devices from './components/Devices'
+import MobileApp from './components/MobileApp'
 import {
   Strip, Stats, DayTimeline, Flow, AllModules, Tour, Smarts, Roles,
   Industries, Compare, FAQ, CTA,
@@ -15,11 +17,13 @@ export default function App() {
         <Hero />
         <Strip />
         <Stats />
+        <Devices />
         <Why />
         <DayTimeline />
         <Flow />
         <AllModules />
         <Tour />
+        <MobileApp />
         <Smarts />
         <Roles />
         <Industries />
