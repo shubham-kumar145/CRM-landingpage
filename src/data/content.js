@@ -180,6 +180,15 @@ export const tour = [
       { box: [21, 317, 363, 545], title: "Roles", text: "Accountant, Delivery Partner and Sales Officer, each with its own set of modules." },
       { box: [523, 268, 963, 545], title: "Workspace & Data Scope", text: "Each role has its own workspace and sees all records or only its own." },
     ] },
+  { id: 'fields', label: 'Objects & Fields', icon: 'settings', src: '/screens/fields.webp', caption: 'Choose which fields appear on every form — Company, Lead, Customer, Quotation, Product, Sales Order and more.',
+    size: [1886, 901],
+    spots: [
+      { box: [1578, 136, 1886, 188], title: "Save or Reset", text: "Save your field setup or reset it to default." },
+      { box: [300, 208, 1886, 276], title: "Every Object", text: "Set up fields separately for Company, Lead, Customer, Quotation, Product, Sales Order, Supplier, Purchase and Expense." },
+      { box: [300, 310, 1886, 367], title: "Safe by Design", text: "Mandatory and conditional fields always show and can't be hidden." },
+      { box: [300, 388, 1886, 516], title: "Mandatory Fields", text: "Required fields like Company Name are locked and always visible." },
+      { box: [320, 592, 1866, 892], title: "Optional Fields", text: "Turn fields like GST Number, PAN, CIN or Financial Year on or off with one toggle." },
+    ] },
   { id: 'theme', label: 'Appearance & Branding', icon: 'palette', src: '/screens/theme.webp', caption: 'Light or dark mode, background image and your own accent colour — with live preview.',
     size: [1912, 895],
     spots: [
