@@ -83,7 +83,7 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="relative [perspective:1400px]" onMouseMove={onMove} onMouseLeave={reset}>
           <motion.div style={{ rotateX: rx, rotateY: ry }} className="[transform-style:preserve-3d]">
-            <BrowserFrame src="/screens/dashboard.webp" alt="Beas Suite dashboard" url="crm-saas.asynk.in/admin/dashboard" />
+            <BrowserFrame src="/screens/dashboard.webp" sizes="(min-width: 1024px) 50vw, 94vw" eager alt="Beas Suite dashboard" url="crm-saas.asynk.in/admin/dashboard" />
           </motion.div>
           <Float className="-bottom-6 left-2 lg:-left-10 lg:bottom-12" icon="wa" bg="bg-[#25d366]" title="New lead from WhatsApp" sub="Added to your Leads feed" delay={0.9} />
           <Float className="-top-6 right-2 [&>div]:[animation-delay:-2.5s] lg:-right-6 lg:top-14" icon="shield" bg="bg-brand" title="Business Health 100%" sub="Excellent" delay={1.1} />

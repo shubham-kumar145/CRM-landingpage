@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import Icon from './Icon'
-import { Button, Eyebrow, GradText, PhoneFrame, Reveal } from './ui'
+import { Button, Eyebrow, GradText, PhoneFrame, Reveal, shotSrcSet } from './ui'
 import { SIGNUP_URL } from '../data/content'
 
 /* ---------- Laptop + phone mockup ---------- */
@@ -10,7 +10,7 @@ function Laptop() {
       {/* screen */}
       <div className="mx-auto w-[88%] rounded-t-[18px] border-[10px] border-b-[14px] border-navy bg-navy shadow-lift">
         <div className="aspect-[16/10] overflow-hidden rounded-[4px] bg-white">
-          <img src="/screens/dashboard.webp" alt="Beas Suite on desktop" loading="lazy" className="h-full w-full object-cover object-left-top" />
+          <img src="/screens/dashboard.webp" srcSet={shotSrcSet('/screens/dashboard.webp')} sizes="(min-width: 1024px) 560px, 88vw" alt="Beas Suite on desktop" loading="lazy" decoding="async" className="h-full w-full object-cover object-left-top" />
         </div>
       </div>
       {/* base */}

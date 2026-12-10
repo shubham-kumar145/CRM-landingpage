@@ -82,22 +82,32 @@ export function Tag({ tone = 'green', children }) {
   return <span className={`w-max rounded-full px-2.5 py-0.5 text-[11.5px] font-bold ${t}`}>{children}</span>
 }
 
+// Sharp, pre-resized copies of the screenshots (made with a high-quality resize).
+// The browser picks the smallest one that still fills the box, so text stays crisp.
+export function shotSrcSet(src) {
+  if (!src || !src.startsWith('/screens/') || !src.endsWith('.webp')) return undefined
+  const base = src.slice(0, -5)
+  const mobile = src.includes('/screens/mobile/')
+  const sizes = mobile ? [360, 640] : [800, 1200]
+  return [...sizes.map((w) => `${base}-${w}.webp ${w}w`), `${src} ${mobile ? 1080 : 1900}w`].join(', ')
+}
+
 // Phone frame around a mobile screenshot (screens are ~1080x2220)
-export function PhoneFrame({ src, alt, className = '', eager = false }) {
+export function PhoneFrame({ src, alt, className = '', eager = false, sizes = '320px' }) {
   return (
     <div className={`relative rounded-[2.2rem] bg-navy p-[7px] shadow-[0_40px_70px_-25px_rgba(11,20,55,.55)] ring-1 ring-slate-900/10 ${className}`}>
       <span className="absolute -left-[3px] top-[18%] h-10 w-[3px] rounded-l bg-navy-2" />
       <span className="absolute -left-[3px] top-[28%] h-14 w-[3px] rounded-l bg-navy-2" />
       <span className="absolute -right-[3px] top-[22%] h-16 w-[3px] rounded-r bg-navy-2" />
       <div className="relative aspect-[1080/2220] overflow-hidden rounded-[1.8rem] bg-white">
-        <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} draggable="false" className="h-full w-full select-none object-cover object-top" />
+        <img src={src} srcSet={shotSrcSet(src)} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" className="h-full w-full select-none object-cover object-top" />
       </div>
     </div>
   )
 }
 
 // Browser window frame around a screenshot
-export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', className = '', children }) {
+export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', className = '', sizes = '(min-width: 1280px) 1150px, 94vw', eager = false, children }) {
   const [failed, setFailed] = useState(null)
   const broken = src && failed === src
   return (
@@ -113,7 +123,7 @@ export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', classN
         <div className="grid aspect-[16/9] place-items-center bg-slate-50 text-center">
           <div><Icon name="dashboard" className="mx-auto h-10 w-10 text-slate-300" /><p className="mt-3 text-sm font-semibold text-slate-400">{alt} screen coming soon</p></div>
         </div>
-      ) : src ? <img src={src} alt={alt} loading="lazy" onError={() => setFailed(src)} className="block w-full" /> : children}
+      ) : src ? <img src={src} srcSet={shotSrcSet(src)} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(src)} className="block w-full" /> : children}
     </div>
   )
 }

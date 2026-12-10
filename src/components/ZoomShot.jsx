@@ -1,3 +1,4 @@
+import { shotSrcSet } from './ui'
 import { AnimatePresence, motion } from 'framer-motion'
 
 /*
@@ -47,7 +48,7 @@ export default function ZoomShot({ src, alt, size, spots = [], active, onChange,
   return (
     <div className="group/zoom relative select-none" style={{ aspectRatio: `${size[0]} / ${size[1]}` }}
       onMouseLeave={() => onChange(null)}>
-      <img src={src} alt={alt} loading="lazy" draggable="false" className="block h-full w-full" />
+      <img src={src} srcSet={shotSrcSet(src)} sizes="(min-width: 1280px) 1150px, 94vw" alt={alt} loading="lazy" decoding="async" draggable="false" className="block h-full w-full" />
 
       {/* dim the rest of the screen while a part is zoomed */}
       <div className={`pointer-events-none absolute inset-0 bg-navy/45 transition-opacity duration-300 ${cur ? 'opacity-100' : 'opacity-0'}`} />
