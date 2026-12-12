@@ -51,5 +51,5 @@ export default function Icon({ name, className = 'w-5 h-5', strokeWidth = 2 }) {
 
 // Beas Suite cloud + butterfly mark (transparent PNG, ~1.6:1)
 export function LogoMark({ className = 'h-9 w-auto' }) {
-  return <img src="/logo-mark.png" alt="" aria-hidden="true" width="160" height="100" className={`object-contain ${className}`} />
+  return <img src="/logo-mark.png" alt="" aria-hidden="true" width="160" height="100" className={`logo-mark object-contain ${className}`} />
 }
