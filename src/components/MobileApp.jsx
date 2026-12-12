@@ -17,6 +17,7 @@ const tones = {
   orange: { icon: 'bg-orange-100 text-orange-600', on: 'bg-orange-500 text-white', ring: 'ring-orange-200', glow: 'bg-orange-300/60' },
   teal: { icon: 'bg-teal-100 text-teal-600', on: 'bg-teal-600 text-white', ring: 'ring-teal-200', glow: 'bg-teal-300/60' },
   indigo: { icon: 'bg-indigo-100 text-indigo-600', on: 'bg-indigo-600 text-white', ring: 'ring-indigo-200', glow: 'bg-indigo-300/60' },
+  sky: { icon: 'bg-sky-100 text-sky-600', on: 'bg-sky-600 text-white', ring: 'ring-sky-200', glow: 'bg-sky-300/60' },
 }
 
 const badges = [

@@ -68,6 +68,7 @@ export const whyItems = [
 
 // Mobile app screens (Delivery Partner app)
 export const mobileScreens = [
+  { src: '/screens/mobile/dashboard.webp', icon: 'dashboard', tone: 'sky', title: 'Dashboard', text: 'Today\'s orders, deliveries and collections at a glance, with one-tap check-in.' },
   { src: '/screens/mobile/deliveries.webp', icon: 'truck', tone: 'blue', title: 'Deliveries', text: 'Filter by status, call or navigate to the customer, and mark orders delivered.' },
   { src: '/screens/mobile/customers.webp', icon: 'users', tone: 'violet', title: 'Customers', text: 'Dues, area, contact person and last visit for every customer.' },
   { src: '/screens/mobile/collections.webp', icon: 'wallet', tone: 'rose', title: 'Collections', text: 'See what is due and record payments on the spot.' },
