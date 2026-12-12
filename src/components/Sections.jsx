@@ -194,7 +194,7 @@ export function Tour() {
                   Hover over or tap any highlighted part of the screen to zoom in
                 </p>
               )}
-              <BrowserFrame src={cur.spots ? undefined : cur.src} alt={cur.label} url={`crm-saas.asynk.in/admin/${cur.id}`} className="border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]">
+              <BrowserFrame src={cur.spots ? undefined : cur.src} alt={cur.label} url={null} className="border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]">
                 {cur.spots && (
                   <ZoomShot src={cur.src} alt={cur.label} size={cur.size} spots={cur.spots} maxScale={cur.maxScale}
                     active={spot} onChange={setSpot} />

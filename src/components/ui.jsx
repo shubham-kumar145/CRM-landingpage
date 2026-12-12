@@ -112,12 +112,14 @@ export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', classN
   const broken = src && failed === src
   return (
     <div className={`overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-lift ${className}`}>
-      <div className="flex items-center gap-1.5 border-b border-line bg-slate-50 px-3.5 py-2.5">
+      <div className={`flex items-center gap-1.5 border-b border-line bg-slate-50 px-3.5 ${url ? 'py-2.5' : 'py-2'}`}>
         <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <div className="ml-3 flex flex-1 items-center gap-1.5 truncate rounded-lg border border-line bg-white px-2.5 py-1 text-[11px] text-muted">
-          <svg viewBox="0 0 24 24" className="h-3 w-3 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
-          {url}
-        </div>
+        {url && (
+          <div className="ml-3 flex flex-1 items-center gap-1.5 truncate rounded-lg border border-line bg-white px-2.5 py-1 text-[11px] text-muted">
+            <svg viewBox="0 0 24 24" className="h-3 w-3 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
+            {url}
+          </div>
+        )}
       </div>
       {broken ? (
         <div className="grid aspect-[16/9] place-items-center bg-slate-50 text-center">
