@@ -8,15 +8,29 @@ import {
   compareRows, faqs, APP_URL, SIGNUP_URL, CONTACT_EMAIL,
 } from '../data/content'
 
-/* ---------- Marquee strip ---------- */
+/* ---------- Industries strip: static, drag sideways with the mouse (swipe on touch) ---------- */
 export function Strip() {
-  const list = [...industriesStrip, ...industriesStrip]
+  const ref = useRef(null)
+  const drag = useRef(null)
+  const onDown = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    drag.current = { x: e.clientX, left: ref.current.scrollLeft }
+    ref.current.setPointerCapture(e.pointerId)
+  }
+  const onMove = (e) => {
+    if (!drag.current) return
+    ref.current.scrollLeft = drag.current.left - (e.clientX - drag.current.x)
+  }
+  const onUp = () => { drag.current = null }
   return (
     <div className="border-y border-line bg-white py-8">
       <p className="mb-4 text-center text-sm font-semibold text-muted">Made for businesses that sell, deliver and collect every day</p>
-      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused] motion-reduce:animate-none">
-          {list.map((t, i) => <span key={i} className="rounded-full border border-line bg-page px-5 py-2.5 text-[15px] font-bold text-slate-700 transition hover:border-brand hover:text-brand">{t}</span>)}
+      <div ref={ref} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        className="cursor-grab select-none overflow-x-auto py-1 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden">
+        <div className="mx-auto flex w-max gap-4 px-8 sm:px-16">
+          {industriesStrip.map((t) => (
+            <span key={t} className="whitespace-nowrap rounded-full border border-line bg-page px-5 py-2.5 text-[15px] font-bold text-slate-700 transition hover:border-brand hover:text-brand">{t}</span>
+          ))}
         </div>
       </div>
     </div>

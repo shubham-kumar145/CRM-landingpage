@@ -112,7 +112,8 @@ export const appModules = [
 ]
 
 // Real screenshots for the product tour
-export const tour = [
+// Product tour tabs, in display order. Entries marked `pending` are hidden until their screenshot exists.
+const tourAll = [
   { id: 'dash', label: 'Dashboard', icon: 'dashboard', src: '/screens/dashboard.webp', caption: 'Live KPIs, cashflow and receivables with company, warehouse, customer and supplier filters.',
     size: [1918, 948],
     spots: [
@@ -128,35 +129,12 @@ export const tour = [
       { box: [576, 494, 1396, 804], title: "Cashflow", text: "Money coming in and going out, day by day." },
       { box: [1412, 494, 1894, 804], title: "Receivables vs Payables", text: "What customers owe you and what you owe suppliers, including overdue amounts." },
     ] },
-  { id: 'pl', label: 'Profit & Loss', icon: 'trend', src: '/screens/profit-loss.webp', caption: 'Gross sales, COGS, gross profit, net profit and margins — export to PDF or Excel.',
-    size: [1907, 915],
-    spots: [
-      { box: [12, 482, 262, 758], title: "Financial Reports", text: "Profit and Loss, Balance Sheet, Cash Flow and GST Filing sheets in one menu." },
-      { box: [323, 182, 643, 232], title: "Choose a Report", text: "Switch between reports from one drop-down." },
-      { box: [1096, 184, 1858, 230], title: "Filter & Export", text: "Pick the period, filter, refresh, and export to PDF or Excel." },
-      { box: [1660, 302, 1872, 850], title: "Amounts", text: "Every line with its amount: Gross Sales, COGS, Gross Profit, Net Profit and margins." },
-    ] },
-  { id: 'bs', label: 'Balance Sheet', icon: 'sliders', src: '/screens/balance.webp', caption: 'Assets, liabilities and equity by account code, as of any date.',
-    size: [1890, 900],
-    spots: [
-      { box: [323, 180, 643, 230], title: "Choose a Report", text: "Switch between financial reports." },
-      { box: [915, 183, 1145, 227], title: "As of Any Date", text: "See your balance sheet as of any date you pick." },
-      { box: [1151, 183, 1858, 228], title: "Search & Export", text: "Search the report and export it to PDF or Excel." },
-      { box: [298, 334, 860, 891], title: "Assets, Liabilities & Equity", text: "Every line grouped by section and classification, with its account code." },
-      { box: [1290, 286, 1810, 891], title: "Balance, Debits & Credits", text: "Balance, total debits and total credits for every account." },
-    ] },
-  { id: 'att', label: 'Attendance', icon: 'cal', src: '/screens/attendance.webp', caption: 'Present, on leave, week off, check-in time and late marks for every staff member.',
-    size: [1900, 902],
-    spots: [
-      { box: [300, 160, 616, 320], title: "Total Staff", text: "How many staff members you have." },
-      { box: [617, 160, 933, 320], title: "Present Today", text: "Who is present today, as a count and a percentage." },
-      { box: [935, 160, 1251, 320], title: "On Leave", text: "Staff on leave today." },
-      { box: [1252, 160, 1568, 320], title: "Week Off", text: "Staff on their weekly off." },
-      { box: [1569, 160, 1885, 320], title: "Avg. Working Hours", text: "Average hours worked by your team." },
-      { box: [1216, 370, 1860, 415], title: "Filter & Download", text: "Search, filter and download attendance records." },
-      { box: [980, 444, 1340, 876], title: "Status & Check-in", text: "Present status with exact check-in time and on-time or late marks." },
-    ] },
-  { id: 'invoices', label: 'Invoicing', icon: 'invoice', src: '/screens/invoices.webp', caption: 'GST-ready invoices with payment status, due dates and online payment links for customers.',
+  // Waiting for screenshots: drop the image in public/screens/ and remove `pending: true`
+  { id: 'customer', label: 'Customer Detail Page', icon: 'users', src: '/screens/customer-detail.webp', pending: true,
+    caption: 'Everything about a customer in one place: contact details, orders, invoices, payments and dues.' },
+  { id: 'order', label: 'Order Detail Page', icon: 'cart', src: '/screens/order-detail.webp', pending: true,
+    caption: 'Every order with its items, delivery status, invoice and payment history.' },
+  { id: 'invoices', label: 'Invoices', icon: 'invoice', src: '/screens/invoices.webp', caption: 'GST-ready invoices with payment status, due dates and online payment links for customers.',
     size: [1907, 907],
     spots: [
       { box: [300, 159, 1885, 319], title: "Receivables Summary", text: "Total receivables, overdue, due soon and paid this month." },
@@ -173,12 +151,31 @@ export const tour = [
       { box: [320, 288, 1862, 643], title: "Daily Sales Trend", text: "How your sales moved day by day." },
       { box: [299, 677, 1884, 902], title: "Transaction Details", text: "Subtotal, discount, tax, total, paid and outstanding for every invoice." },
     ] },
-  { id: 'roles', label: 'Roles & Permissions', icon: 'shield', src: '/screens/roles.webp', caption: 'Accountant, Delivery Partner and Sales Officer roles with module-level access and data scope.',
-    size: [1634, 630],
+  { id: 'pl', label: 'Profit & Loss', icon: 'trend', src: '/screens/profit-loss.webp', caption: 'Gross sales, COGS, gross profit, net profit and margins — export to PDF or Excel.',
+    size: [1907, 915],
     spots: [
-      { box: [1157, 172, 1599, 217], title: "Create Roles", text: "Search roles or add a new custom role." },
-      { box: [21, 317, 363, 545], title: "Roles", text: "Accountant, Delivery Partner and Sales Officer, each with its own set of modules." },
-      { box: [523, 268, 963, 545], title: "Workspace & Data Scope", text: "Each role has its own workspace and sees all records or only its own." },
+      { box: [12, 482, 262, 758], title: "Financial Reports", text: "Profit and Loss, Balance Sheet, Cash Flow and GST Filing sheets in one menu." },
+      { box: [323, 182, 643, 232], title: "Choose a Report", text: "Switch between reports from one drop-down." },
+      { box: [1096, 184, 1858, 230], title: "Filter & Export", text: "Pick the period, filter, refresh, and export to PDF or Excel." },
+      { box: [1660, 302, 1872, 850], title: "Amounts", text: "Every line with its amount: Gross Sales, COGS, Gross Profit, Net Profit and margins." },
+    ] },
+  { id: 'att', label: 'Staff & Attendance', icon: 'cal', src: '/screens/attendance.webp', caption: 'Present, on leave, week off, check-in time and late marks for every staff member.',
+    size: [1900, 902],
+    spots: [
+      { box: [300, 160, 616, 320], title: "Total Staff", text: "How many staff members you have." },
+      { box: [617, 160, 933, 320], title: "Present Today", text: "Who is present today, as a count and a percentage." },
+      { box: [935, 160, 1251, 320], title: "On Leave", text: "Staff on leave today." },
+      { box: [1252, 160, 1568, 320], title: "Week Off", text: "Staff on their weekly off." },
+      { box: [1569, 160, 1885, 320], title: "Avg. Working Hours", text: "Average hours worked by your team." },
+      { box: [1216, 370, 1860, 415], title: "Filter & Download", text: "Search, filter and download attendance records." },
+      { box: [980, 444, 1340, 876], title: "Status & Check-in", text: "Present status with exact check-in time and on-time or late marks." },
+    ] },
+  { id: 'roles', label: 'Roles & Permissions', icon: 'shield', src: '/screens/roles.webp', caption: 'Accountant, Delivery Partner and Sales Officer roles with module-level access and data scope.',
+    size: [1598, 474],
+    spots: [
+      { box: [1136, 30, 1578, 75], title: "Create Roles", text: "Search roles or add a new custom role." },
+      { box: [0, 175, 342, 403], title: "Roles", text: "Accountant, Delivery Partner and Sales Officer, each with its own set of modules." },
+      { box: [502, 126, 942, 403], title: "Workspace & Data Scope", text: "Each role has its own workspace and sees all records or only its own." },
     ] },
   { id: 'fields', label: 'Objects & Fields', icon: 'settings', src: '/screens/fields.webp', caption: 'Choose which fields appear on every form — Company, Lead, Customer, Quotation, Product, Sales Order and more.',
     size: [1886, 901],
@@ -199,6 +196,7 @@ export const tour = [
       { box: [1248, 209, 1896, 621], title: "Live Preview", text: "See your changes instantly before saving." },
     ] },
 ]
+export const tour = tourAll.filter((t) => !t.pending)
 
 // "Smart rules built in" — from the app's Help & FAQ
 export const smarts = [

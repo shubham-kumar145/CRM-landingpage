@@ -48,7 +48,7 @@ export default function Devices() {
           <Laptop />
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="absolute bottom-0 right-0">
-            <div className="animate-bob"><PhoneFrame src="/screens/mobile/deliveries.webp" alt="Assigned Deliveries screen in the Beas Suite mobile app" className="w-[130px] sm:w-[170px] lg:w-[190px]" /></div>
+            <div className="animate-bob"><PhoneFrame src="/screens/mobile/dashboard.webp" alt="Dashboard screen in the Beas Suite mobile app" className="w-[130px] sm:w-[170px] lg:w-[190px]" /></div>
           </motion.div>
         </motion.div>
       </div>
