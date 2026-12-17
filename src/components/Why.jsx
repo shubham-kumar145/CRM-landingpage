@@ -12,7 +12,7 @@ function PhonePanel({ active }) {
   return (
     <div className="relative mx-auto w-full max-w-[420px] py-6">
       {/* soft glow + rings behind the phone */}
-      <div className="absolute inset-x-6 inset-y-10 -z-10 rounded-[48px] bg-gradient-to-br from-violet-200/70 via-emerald-100/60 to-rose-100/70 blur-2xl" />
+      <div className="absolute inset-x-6 inset-y-10 -z-10 rounded-[48px] bg-gradient-to-br from-emerald-200/70 via-teal-100/60 to-lime-100/70 blur-2xl" />
       <div className="absolute left-1/2 top-1/2 -z-10 h-[88%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand/20" />
 
       <div className="relative mx-auto w-[230px] sm:w-[270px] lg:w-[290px]">
@@ -57,7 +57,7 @@ export default function Why() {
 
   return (
     <section id="why" className="relative isolate scroll-mt-20 overflow-hidden bg-gradient-to-b from-white via-page to-white py-20 lg:py-28">
-      <div className="pointer-events-none absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full bg-violet-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full bg-emerald-200/40 blur-3xl" />
       <div className="container-x">
         <div className="max-w-3xl">
           <Reveal><Eyebrow>Why Beas Suite</Eyebrow></Reveal>
@@ -77,9 +77,9 @@ export default function Why() {
               return (
                 <button key={w.id} onClick={() => setActive(i)} aria-expanded={on}
                   className={`group relative block w-full overflow-hidden rounded-2xl border text-left transition duration-300 ${on ? 'border-line bg-white shadow-card' : 'border-transparent hover:bg-white/70'}`}>
-                  <span className={`absolute inset-y-0 left-0 w-1 logo-line-down transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`} />
+                  <span className={`absolute inset-y-0 left-0 w-1 theme-line transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`} />
                   <div className="flex items-start gap-4 p-5 sm:gap-5 sm:p-6">
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-lg font-black tabular-nums transition ${on ? 'bg-gradient-to-br from-brand to-brand-light text-white shadow-[0_10px_20px_-8px_rgba(108,78,227,.7)]' : 'bg-slate-100 text-slate-400 group-hover:text-navy'}`}>
+                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-lg font-black tabular-nums transition ${on ? 'bg-gradient-to-br from-brand to-brand-light text-white shadow-[0_10px_20px_-8px_rgba(4,120,87,.7)]' : 'bg-slate-100 text-slate-400 group-hover:text-navy'}`}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="min-w-0 flex-1">

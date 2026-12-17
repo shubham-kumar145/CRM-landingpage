@@ -7,18 +7,18 @@ export default {
         sans: ['"Nunito Sans"', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       colors: {
-        // Beas Suite app colours (taken from the admin dashboard)
-        brand: { DEFAULT: '#6c4ee3', light: '#8b72ff', soft: '#efebff', dark: '#5235c9' },
+        // Emerald site theme
+        brand: { DEFAULT: '#047857', light: '#07845f', soft: '#e2f7ee', dark: '#065f46' },
         navy: { DEFAULT: '#0b1437', 2: '#16204a' },
         ink: '#111827',
         muted: '#5b6478',
         line: '#e7e9f2',
         page: '#f7f8fc',
-        sidebar: '#f6f5ff',
+        sidebar: '#f2fbf7',
       },
       boxShadow: {
         card: '0 10px 30px -12px rgba(17,24,39,.18)',
-        lift: '0 30px 60px -20px rgba(49,32,140,.35)',
+        lift: '0 30px 60px -20px rgba(5,59,48,.32)',
       },
       keyframes: {
         bob: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },

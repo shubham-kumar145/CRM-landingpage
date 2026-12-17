@@ -57,7 +57,7 @@ export function Stats() {
       <Stagger className="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <StaggerItem key={s.label} className="group relative overflow-hidden rounded-[18px] border border-line bg-white p-6 text-center shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-            <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 logo-line transition-transform duration-500 group-hover:scale-x-100" />
+            <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 theme-line transition-transform duration-500 group-hover:scale-x-100" />
             <b className="block text-4xl font-black text-brand"><Counter to={s.value} prefix={s.prefix} suffix={s.suffix} /></b>
             <span className="text-[15px] font-semibold text-muted">{s.label}</span>
           </StaggerItem>
@@ -77,17 +77,17 @@ export function DayTimeline() {
         <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {dayTimeline.map((d, i) => (
             <StaggerItem key={d.time} className="relative">
-              <div className="group relative h-full rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-violet-200 hover:shadow-lift">
-                <span className="absolute right-5 top-3 text-5xl font-black text-slate-100 transition group-hover:text-violet-100">{String(i + 1).padStart(2, '0')}</span>
+              <div className="group relative h-full rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-emerald-200 hover:shadow-lift">
+                <span className="absolute right-5 top-3 text-5xl font-black text-slate-100 transition group-hover:text-emerald-100">{String(i + 1).padStart(2, '0')}</span>
                 <div className="relative mb-5 grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-white">
                   <Icon name={d.icon} className="h-6 w-6" />
                 </div>
-                <p className="text-[13px] font-extrabold tracking-wide text-rose-600">{d.time} · {d.phase}</p>
+                <p className="text-[13px] font-extrabold tracking-wide text-brand">{d.time} · {d.phase}</p>
                 <h4 className="mt-2 text-lg font-extrabold text-navy">{d.title}</h4>
                 <p className="mt-1.5 text-[14.5px] text-muted">{d.text}</p>
                 <div className="mt-5 border-t border-line pt-3 text-sm font-extrabold text-brand">{d.foot}</div>
               </div>
-              {i < dayTimeline.length - 1 && <span className="absolute -right-5 top-1/2 hidden -translate-y-1/2 text-2xl text-violet-300 lg:block">›</span>}
+              {i < dayTimeline.length - 1 && <span className="absolute -right-5 top-1/2 hidden -translate-y-1/2 text-2xl text-emerald-300 lg:block">›</span>}
             </StaggerItem>
           ))}
         </Stagger>
@@ -114,7 +114,7 @@ export function Flow() {
         <SectionHead eyebrow="Lead to cash" title={<>One smooth flow, <GradText>zero double entry</GradText></>}
           text="Every step passes its data to the next. Your team saves hours every week, and mistakes disappear." />
         <div className="relative mt-16 grid grid-cols-2 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="absolute left-[8.33%] right-[8.33%] top-[38px] hidden h-[3px] rounded bg-violet-100 lg:block">
+          <div className="absolute left-[8.33%] right-[8.33%] top-[38px] hidden h-[3px] rounded bg-emerald-100 lg:block">
             <motion.div className="h-full rounded bg-gradient-to-r from-green-500 via-brand to-emerald-700" animate={{ width: `${Math.max(0, pct) * 100}%` }} transition={{ duration: 0.8, ease: 'easeInOut' }} />
             <motion.span className="absolute -top-[5px] h-[13px] w-[13px] rounded-full border-[3px] border-white bg-brand shadow" animate={{ left: `calc(${Math.max(0, pct) * 100}% - 6px)` }} transition={{ duration: 0.8, ease: 'easeInOut' }} />
           </div>
@@ -172,7 +172,7 @@ export function Tour() {
   return (
     <section id="tour" className="relative scroll-mt-20 overflow-hidden bg-navy py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-40 top-10 h-[460px] w-[460px] animate-blob rounded-full bg-brand/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] animate-blob rounded-full bg-rose-500/20 blur-3xl [animation-delay:-8s]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] animate-blob rounded-full bg-teal-500/20 blur-3xl [animation-delay:-8s]" />
       <div className="container-x relative">
         <SectionHead dark eyebrow="Product tour" title="See the real Beas Suite in action"
           text="Click a tab to look around the app." />
@@ -190,7 +190,7 @@ export function Tour() {
             <motion.div key={cur.id} initial={{ opacity: 0, y: 30, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="[perspective:1200px]">
               {cur.spots && (
-                <p className="mb-4 flex items-center justify-center gap-2 text-[14.5px] font-semibold text-violet-200">
+                <p className="mb-4 flex items-center justify-center gap-2 text-[14.5px] font-semibold text-emerald-200">
                   <span className="relative flex h-2.5 w-2.5"><span className="absolute h-full w-full animate-ping rounded-full bg-brand-light opacity-70" /><span className="h-2.5 w-2.5 rounded-full bg-brand-light" /></span>
                   Hover over or tap any highlighted part of the screen to zoom in
                 </p>
@@ -229,7 +229,7 @@ export function Smarts() {
         </Reveal>
         <Stagger className="grid gap-4 sm:grid-cols-2">
           {smarts.map((s, i) => (
-            <StaggerItem key={s.title} className="group flex gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-violet-200 hover:bg-[#fbfaff] hover:shadow-card">
+            <StaggerItem key={s.title} className="group flex gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-emerald-200 hover:bg-[#f7fdfa] hover:shadow-card">
               <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white transition group-hover:scale-110 ${['bg-violet-600', 'bg-emerald-600', 'bg-amber-500', 'bg-blue-600', 'bg-rose-600', 'bg-teal-600', 'bg-indigo-600', 'bg-pink-600'][i]}`}>
                 <Icon name={s.icon} className="h-5 w-5" />
               </div>
@@ -253,7 +253,7 @@ export function Roles() {
           {roles.map((r) => (
             <StaggerItem key={r.name} className="group relative rounded-2xl border border-line bg-white p-6 text-center transition duration-300 hover:-translate-y-2 hover:shadow-lift">
               <div className={`relative mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br text-white ${r.g}`}>
-                <span className="absolute -inset-1.5 animate-spinSlow rounded-full border-2 border-dashed border-violet-200 opacity-0 transition group-hover:opacity-100" />
+                <span className="absolute -inset-1.5 animate-spinSlow rounded-full border-2 border-dashed border-emerald-200 opacity-0 transition group-hover:opacity-100" />
                 <Icon name={r.icon} className="h-7 w-7" />
               </div>
               <h4 className="text-lg font-extrabold text-navy">{r.name}</h4>
@@ -294,7 +294,7 @@ export function Industries() {
 
 /* ---------- Compare ---------- */
 const Cell = ({ v, us }) => {
-  const base = `px-5 py-4 text-center border-b border-line ${us ? 'bg-[#f6f3ff]' : ''}`
+  const base = `px-5 py-4 text-center border-b border-line ${us ? 'bg-[#ecfaf3]' : ''}`
   if (v === 'yes') return <td className={`${base} text-lg font-black text-emerald-500`}>✓</td>
   if (v === 'no') return <td className={`${base} text-lg font-black text-slate-300`}>✕</td>
   return <td className={`${base} text-[13px] font-bold text-amber-500`}>{v}</td>
@@ -325,7 +325,7 @@ export function Compare() {
 /* ---------- FAQ ---------- */
 function QA({ q, a, open, onClick }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border bg-white transition ${open ? 'border-violet-200 shadow-card' : 'border-line'}`}>
+    <div className={`overflow-hidden rounded-2xl border bg-white transition ${open ? 'border-emerald-200 shadow-card' : 'border-line'}`}>
       <button onClick={onClick} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[16.5px] font-extrabold text-navy" aria-expanded={open}>
         {q}
         <motion.span animate={{ rotate: open ? 45 : 0 }} className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full transition-colors ${open ? 'bg-brand text-white' : 'bg-brand-soft text-brand'}`}>
@@ -361,7 +361,7 @@ export function CTA() {
   const [demo, setDemo] = useState(false)
   return (
     <section className="container-x pt-24">
-      <Reveal className="relative grid items-center gap-10 overflow-hidden rounded-[32px] cta-logo p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:p-16">
+      <Reveal className="relative grid items-center gap-10 overflow-hidden rounded-[32px] theme-banner p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:p-16">
         <span className="absolute -right-20 -top-28 h-80 w-80 animate-blob rounded-full bg-white/10" />
         <span className="absolute -bottom-28 left-[40%] h-52 w-52 animate-blob rounded-full bg-white/10 [animation-delay:-7s]" />
         <div className="relative">

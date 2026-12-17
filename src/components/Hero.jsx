@@ -15,7 +15,7 @@ function RotatingWord() {
       <AnimatePresence mode="wait">
         <motion.span key={heroWords[i]} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="logo-text logo-text-still">
+          className="theme-text">
           {heroWords[i]}
         </motion.span>
       </AnimatePresence>
@@ -50,10 +50,10 @@ export default function Hero() {
     <section className="relative overflow-hidden pb-16 pt-14 lg:pb-24 lg:pt-20">
       {/* moving colour blobs */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-32 -top-40 h-[520px] w-[520px] animate-blob rounded-full bg-violet-300/40 blur-3xl" />
+        <div className="absolute -right-32 -top-40 h-[520px] w-[520px] animate-blob rounded-full bg-emerald-200/50 blur-3xl" />
         <div className="absolute -left-40 top-40 h-[420px] w-[420px] animate-blob rounded-full bg-emerald-200/50 blur-3xl [animation-delay:-6s]" />
-        <div className="absolute bottom-0 right-1/3 h-[360px] w-[360px] animate-blob rounded-full bg-rose-200/40 blur-3xl [animation-delay:-12s]" />
-        <div className="absolute inset-0 bg-[radial-gradient(#6c4ee3_1px,transparent_1px)] opacity-[0.07] [background-size:22px_22px]" />
+        <div className="absolute bottom-0 right-1/3 h-[360px] w-[360px] animate-blob rounded-full bg-teal-200/40 blur-3xl [animation-delay:-12s]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#047857_1px,transparent_1px)] opacity-[0.07] [background-size:22px_22px]" />
       </div>
 
       <div className="container-x grid items-center gap-14 lg:grid-cols-[0.9fr_1.3fr]">

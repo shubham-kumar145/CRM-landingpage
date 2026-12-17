@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, industries } from '../data/content'
 const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 const TIMEOUT = 15000
 
-const field = 'mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-slate-400 focus:border-[#1f9d80] focus:outline-none focus:ring-4 focus:ring-[#1f9d80]/20'
+const field = 'mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-slate-400 focus:border-[#047857] focus:outline-none focus:ring-4 focus:ring-[#047857]/20'
 
 function Field({ label, required, className = '', children }) {
   return (
@@ -87,7 +87,7 @@ export default function DemoModal({ open, onClose }) {
     <dialog ref={dialog} onClose={closed} aria-labelledby="demo-title"
       onMouseDown={(e) => { if (e.target === dialog.current) dialog.current.close() }}
       className="demo-dialog m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[560px] overflow-y-auto overscroll-contain rounded-3xl bg-white p-0 text-left text-ink shadow-2xl">
-      <div className="h-1.5 logo-line" />
+      <div className="h-1.5 theme-line" />
       <div className="relative p-6 sm:p-8">
         <button type="button" onClick={() => dialog.current.close()} aria-label="Close"
           className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-slate-100 hover:text-navy">
@@ -96,7 +96,7 @@ export default function DemoModal({ open, onClose }) {
 
         {sent && (
           <div className="py-8 text-center">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#1f9d80]/10 text-[#1f9d80]"><Icon name="check" className="h-8 w-8" strokeWidth={2.6} /></span>
+            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#047857]/10 text-[#047857]"><Icon name="check" className="h-8 w-8" strokeWidth={2.6} /></span>
             <h2 id="demo-title" ref={heading} tabIndex={-1} className="mt-5 text-2xl font-black text-navy outline-none">Thank you! Your request is sent.</h2>
             <p className="mx-auto mt-2 max-w-sm text-muted">Our team will contact you to set up your demo.</p>
             <button type="button" onClick={() => dialog.current.close()} className="mt-6 rounded-full bg-navy px-7 py-3 font-bold text-white transition hover:bg-navy-2">Done</button>
@@ -134,7 +134,7 @@ export default function DemoModal({ open, onClose }) {
           </div>
 
           <button type="submit" disabled={sending}
-            className="mt-5 flex w-full items-center justify-center gap-2.5 rounded-full logo-btn px-6 py-4 text-lg font-extrabold transition hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-70">
+            className="mt-5 flex w-full items-center justify-center gap-2.5 rounded-full theme-btn px-6 py-4 text-lg font-extrabold transition hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-70">
             {sending && <span className="h-5 w-5 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />}
             {sending ? 'Sending…' : 'Request my demo'}
           </button>

@@ -19,30 +19,20 @@
   .donut::before { content: ''; width: 66%; height: 66%; border-radius: 9999px; background: #fff; }
 }
 
-/* Butterfly logo colours: sky blue, green, orange.
-   Plain CSS on purpose, with a solid colour first, so this text and these buttons can never turn invisible. */
-:root { --logo-loop: linear-gradient(90deg, #2496dc, #1f9d80 26%, #23a184 38%, #e75a2d 56%, #f0703f 80%, #2496dc); }
-.logo-text { color: #1f9d80; }
+/* Emerald theme: highlighted heading words, small lines, banner and the demo form button.
+   Plain CSS with a solid colour first, so words and buttons can never turn invisible.
+   The same green is `brand` in tailwind.config.js. */
+.theme-text { color: #047857; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .logo-text {
-    background: var(--logo-loop) 0 / 200% auto;
+  .theme-text {
+    background: linear-gradient(90deg, #047857, #0d8a7c);
     -webkit-background-clip: text; background-clip: text;
     color: transparent; -webkit-text-fill-color: transparent;
-    animation: logoShift 5s linear infinite;
   }
-  /* short words show all the colours at once */
-  .logo-text-still { background: linear-gradient(90deg, #2496dc, #1f9d80 45%, #e75a2d); -webkit-background-clip: text; background-clip: text; animation: none; }
 }
-.logo-line { background: linear-gradient(90deg, #2496dc, #1f9d80 50%, #e75a2d); }
-.logo-line-down { background: linear-gradient(180deg, #2496dc, #1f9d80 50%, #e75a2d); }
-/* Deeper shades where white text sits on top */
-.logo-btn {
-  color: #fff; background: #17755f linear-gradient(90deg, #1873ae, #17755f 28%, #17755f 40%, #c54619 60%, #c54619 78%, #1873ae) 0 / 200% auto;
-  animation: logoShift 6s linear infinite; box-shadow: 0 12px 26px -10px rgba(23, 117, 95, .75);
-}
-.cta-logo { background: linear-gradient(165deg, #1769a0, #1b7a66 48%, #cb4a20 90%); }
-@media (min-width: 1024px) { .cta-logo { background: linear-gradient(100deg, #1769a0, #1b7a66 42%, #1b7a66 54%, #cb4a20 80%, #d9562c); } }
-@keyframes logoShift { to { background-position: 200% center; } }
+.theme-line { background: linear-gradient(90deg, #047857, #34d399); }
+.theme-banner { background: radial-gradient(circle at 90% 0%, rgba(52, 211, 153, .45), transparent 48%), linear-gradient(105deg, #053b30, #066a52); background-color: #053b30; }
+.theme-btn { color: #fff; background: #047857 linear-gradient(120deg, #047857, #07845f); box-shadow: 0 12px 26px -10px rgba(4, 120, 87, .75); }
 
 /* Book a Free Demo pop-up */
 .demo-dialog::backdrop { background: rgba(11, 20, 55, .6); backdrop-filter: blur(4px); }

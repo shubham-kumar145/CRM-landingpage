@@ -24,7 +24,7 @@ function Laptop() {
 export default function Devices() {
   return (
     <section className="relative overflow-hidden py-20 lg:py-24">
-      <div className="pointer-events-none absolute -right-40 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-violet-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-emerald-200/40 blur-3xl" />
       <div className="container-x grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <Reveal><Eyebrow>Use it anywhere</Eyebrow></Reveal>

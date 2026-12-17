@@ -21,7 +21,7 @@
     #bfl .bfl-bg, #bfl canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
     #bfl { position: fixed; inset: 0; z-index: 9999; font-family: "Nunito Sans", "Segoe UI", system-ui, sans-serif; }
     #bfl .bfl-bg { background:
-      radial-gradient(46vmax 34vmax at 26% 24%, rgba(108,78,227,.13), transparent 70%),
+      radial-gradient(46vmax 34vmax at 26% 24%, rgba(4,120,87,.13), transparent 70%),
       radial-gradient(42vmax 32vmax at 78% 76%, rgba(255,122,89,.12), transparent 70%),
       radial-gradient(34vmax 26vmax at 74% 18%, rgba(110,200,185,.12), transparent 70%), #faf9ff; }
     #bfl .bfl-word { position: absolute; top: calc(50% + 104px); left: 0; right: 0; text-align: center; font-size: 22px; line-height: 1.3; font-weight: 500; color: #5b6478; opacity: 0; will-change: transform, opacity; }
@@ -29,8 +29,8 @@
     #bfl .bfl-shadow { position: absolute; left: calc(50% - 24px); top: calc(50% + 46px); width: 48px; height: 9px; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,20,55,.2), transparent); opacity: 0; }
     #bfl .bfl-ring { position: absolute; left: 50%; top: 50%; width: 156px; height: 156px; margin: -78px 0 0 -78px; opacity: 0; will-change: transform, opacity; }
     #bfl .bfl-ring i { position: absolute; inset: 0; border-radius: 50%; }
-    #bfl .bfl-track { border: 3px solid rgba(108,78,227,.11); }
-    #bfl .bfl-arc { background: conic-gradient(transparent 0 30%, #6cc8b9 52%, #6c4ee3 78%, #ff7a59 99%, transparent); will-change: transform;
+    #bfl .bfl-track { border: 3px solid rgba(4,120,87,.11); }
+    #bfl .bfl-arc { background: conic-gradient(transparent 0 30%, #6cc8b9 52%, #047857 78%, #ff7a59 99%, transparent); will-change: transform;
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
     #bfl .bfl-halo { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 2px solid #8ccbf5; opacity: 0; }
     #bfl .bfl-bf { position: absolute; left: 0; top: 0; width: 92px; height: 80.1px; margin: -40.05px 0 0 -46px; opacity: 0; will-change: transform, opacity; }

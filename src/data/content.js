@@ -40,7 +40,7 @@ export const stats = [
 
 // myBillBook-style numbered list (Why Beas Suite)
 export const whyItems = [
-  { id: 'dash', tag: 'SMART DASHBOARD', tagCls: 'bg-violet-100 text-violet-700', title: 'See your whole business at a glance',
+  { id: 'dash', tag: 'SMART DASHBOARD', tagCls: 'bg-emerald-100 text-emerald-700', title: 'See your whole business at a glance',
     text: "Today's Sales, Profit Summary, Cashflow, Receivables vs Payables and a Business Health Score — filter by period, company, warehouse, customer or supplier.",
     mobile: { src: '/screens/mobile/menu.webp', label: 'Role-based menu' },
     points: ['Sales, profit & cashflow in one view', 'Business Health Score', 'Filter by period, warehouse or customer'] },

@@ -35,14 +35,14 @@ export function StaggerItem({ className = '', children, ...rest }) {
 
 export function Eyebrow({ children, dark = false }) {
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[.08em] ${dark ? 'bg-brand/20 text-violet-300' : 'bg-brand-soft text-brand'}`}>
+    <span className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[.08em] ${dark ? 'bg-emerald-400/15 text-emerald-300' : 'bg-brand-soft text-brand'}`}>
       {children}
     </span>
   )
 }
 
 export function GradText({ children }) {
-  return <span className="logo-text">{children}</span>
+  return <span className="theme-text">{children}</span>
 }
 
 export function SectionHead({ eyebrow, title, text, dark = false }) {
@@ -57,7 +57,7 @@ export function SectionHead({ eyebrow, title, text, dark = false }) {
 
 const btnStyles = {
   navy: 'bg-navy text-white shadow-[0_10px_24px_-10px_rgba(11,20,55,.6)] hover:bg-brand',
-  brand: 'bg-gradient-to-br from-brand to-brand-light text-white shadow-[0_10px_24px_-8px_rgba(108,78,227,.6)] hover:shadow-[0_16px_30px_-8px_rgba(108,78,227,.7)]',
+  brand: 'bg-gradient-to-br from-brand to-brand-light text-white shadow-[0_10px_24px_-8px_rgba(4,120,87,.6)] hover:shadow-[0_16px_30px_-8px_rgba(4,120,87,.7)]',
   ghost: 'border-2 border-line bg-white text-navy hover:border-brand hover:text-brand',
   white: 'bg-white text-navy',
   outline: 'border-2 border-white/60 text-white hover:bg-white/10',
@@ -113,7 +113,7 @@ export function BrowserFrame({ src, alt, url = 'crm-saas.asynk.in/admin', classN
   const [failed, setFailed] = useState(null)
   const broken = src && failed === src
   return (
-    <div className={`overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-lift ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-lift ${className}`}>
       <div className={`flex items-center gap-1.5 border-b border-line bg-slate-50 px-3.5 ${url ? 'py-2.5' : 'py-2'}`}>
         <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         {url && (
