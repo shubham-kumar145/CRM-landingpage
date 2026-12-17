@@ -42,7 +42,7 @@ export function Eyebrow({ children, dark = false }) {
 }
 
 export function GradText({ children }) {
-  return <span className="animate-shine bg-gradient-to-r from-brand via-rose-600 to-amber-500 bg-[length:200%_auto] bg-clip-text text-transparent">{children}</span>
+  return <span className="logo-text">{children}</span>
 }
 
 export function SectionHead({ eyebrow, title, text, dark = false }) {
@@ -63,14 +63,16 @@ const btnStyles = {
   outline: 'border-2 border-white/60 text-white hover:bg-white/10',
 }
 
-export function Button({ href = '#', variant = 'navy', arrow = false, className = '', children, ...rest }) {
+// A link when given href, a real button when given only onClick
+export function Button({ href, variant = 'navy', arrow = false, className = '', children, ...rest }) {
+  const El = href ? 'a' : 'button'
   return (
-    <a href={href} {...rest}
+    <El {...(href ? { href } : { type: 'button' })} {...rest}
       className={`group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6 py-3.5 text-base font-bold transition duration-200 hover:-translate-y-0.5 ${btnStyles[variant]} ${className}`}>
       <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover/btn:translate-x-full" />
       <span className="relative">{children}</span>
       {arrow && <Icon name="arrow" className="relative h-[18px] w-[18px] transition-transform group-hover/btn:translate-x-1" strokeWidth={2.4} />}
-    </a>
+    </El>
   )
 }
 

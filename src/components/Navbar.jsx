@@ -41,7 +41,7 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      <motion.div style={{ scaleX: bar }} className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-brand via-rose-500 to-amber-400" />
+      <motion.div style={{ scaleX: bar }} className="absolute inset-x-0 bottom-0 h-[3px] origin-left logo-line" />
       {open && (
         <div className="flex flex-col border-t border-line bg-white px-[4%] pb-5 pt-2 lg:hidden">
           {[...nav, { label: 'Login', href: APP_URL }].map((n) => (

@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
   spots: [{ box: [x1, y1, x2, y2] in image pixels, title, text }]
   size:  [width, height] of the source image in pixels
   maxScale: how much to enlarge (lower it for small / low-resolution images)
+  fullSize: always load the original image instead of the smaller -800 / -1200 copies
 */
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi)
 
@@ -41,14 +42,14 @@ function geometry(spot, [W, H], maxScale) {
   }
 }
 
-export default function ZoomShot({ src, alt, size, spots = [], active, onChange, maxScale = 2.2 }) {
+export default function ZoomShot({ src, alt, size, spots = [], active, onChange, maxScale = 2.2, fullSize = false }) {
   const cur = active != null ? spots[active] : null
   const g = cur ? geometry(cur, size, maxScale) : null
 
   return (
     <div className="group/zoom relative select-none" style={{ aspectRatio: `${size[0]} / ${size[1]}` }}
       onMouseLeave={() => onChange(null)}>
-      <img src={src} srcSet={shotSrcSet(src)} sizes="(min-width: 1280px) 1150px, 94vw" alt={alt} loading="lazy" decoding="async" draggable="false" className="block h-full w-full" />
+      <img src={src} srcSet={fullSize ? undefined : shotSrcSet(src)} sizes="(min-width: 1280px) 1150px, 94vw" alt={alt} loading="lazy" decoding="async" draggable="false" className="block h-full w-full" />
 
       {/* dim the rest of the screen while a part is zoomed */}
       <div className={`pointer-events-none absolute inset-0 bg-navy/45 transition-opacity duration-300 ${cur ? 'opacity-100' : 'opacity-0'}`} />

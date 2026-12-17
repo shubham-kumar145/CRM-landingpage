@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView } from 'framer-motion'
 import Icon from './Icon'
 import ZoomShot from './ZoomShot'
+import DemoModal from './DemoModal'
 import { BrowserFrame, Button, GradText, Reveal, SectionHead, Stagger, StaggerItem } from './ui'
 import {
   industriesStrip, stats, dayTimeline, flow, appModules, tour, smarts, roles, industries,
-  compareRows, faqs, APP_URL, SIGNUP_URL, CONTACT_EMAIL,
+  compareRows, faqs, APP_URL, SIGNUP_URL,
 } from '../data/content'
 
 /* ---------- Industries strip: static, drag sideways with the mouse (swipe on touch) ---------- */
@@ -56,7 +57,7 @@ export function Stats() {
       <Stagger className="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <StaggerItem key={s.label} className="group relative overflow-hidden rounded-[18px] border border-line bg-white p-6 text-center shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-            <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand via-rose-500 to-amber-400 transition-transform duration-500 group-hover:scale-x-100" />
+            <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 logo-line transition-transform duration-500 group-hover:scale-x-100" />
             <b className="block text-4xl font-black text-brand"><Counter to={s.value} prefix={s.prefix} suffix={s.suffix} /></b>
             <span className="text-[15px] font-semibold text-muted">{s.label}</span>
           </StaggerItem>
@@ -174,7 +175,7 @@ export function Tour() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] animate-blob rounded-full bg-rose-500/20 blur-3xl [animation-delay:-8s]" />
       <div className="container-x relative">
         <SectionHead dark eyebrow="Product tour" title="See the real Beas Suite in action"
-          text="These are real screens from the app. Click a tab to look around." />
+          text="Click a tab to look around the app." />
         <div className="mt-10 flex flex-wrap justify-center gap-2.5">
           {tour.map((t, i) => (
             <button key={t.id} onClick={() => pick(i)}
@@ -196,7 +197,7 @@ export function Tour() {
               )}
               <BrowserFrame src={cur.spots ? undefined : cur.src} alt={cur.label} url={null} className="border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]">
                 {cur.spots && (
-                  <ZoomShot src={cur.src} alt={cur.label} size={cur.size} spots={cur.spots} maxScale={cur.maxScale}
+                  <ZoomShot src={cur.src} alt={cur.label} size={cur.size} spots={cur.spots} maxScale={cur.maxScale} fullSize={cur.fullSize}
                     active={spot} onChange={setSpot} />
                 )}
               </BrowserFrame>
@@ -357,9 +358,10 @@ export function FAQ() {
 
 /* ---------- CTA ---------- */
 export function CTA() {
+  const [demo, setDemo] = useState(false)
   return (
     <section className="container-x pt-24">
-      <Reveal className="relative grid items-center gap-10 overflow-hidden rounded-[32px] bg-gradient-to-r from-brand via-violet-600 to-rose-600 p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:p-16">
+      <Reveal className="relative grid items-center gap-10 overflow-hidden rounded-[32px] cta-logo p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:p-16">
         <span className="absolute -right-20 -top-28 h-80 w-80 animate-blob rounded-full bg-white/10" />
         <span className="absolute -bottom-28 left-[40%] h-52 w-52 animate-blob rounded-full bg-white/10 [animation-delay:-7s]" />
         <div className="relative">
@@ -368,10 +370,11 @@ export function CTA() {
         </div>
         <div className="relative flex flex-col items-start gap-3.5">
           <Button href={SIGNUP_URL} variant="white" arrow>Start for Free</Button>
-          <Button href={`mailto:${CONTACT_EMAIL}`} variant="outline">Book a Free Demo</Button>
+          <Button onClick={() => setDemo(true)} aria-haspopup="dialog" variant="outline">Book a Free Demo</Button>
           <a href={APP_URL} className="text-sm font-semibold underline-offset-4 opacity-90 hover:underline">Already a user? Login →</a>
         </div>
       </Reveal>
+      <DemoModal open={demo} onClose={() => setDemo(false)} />
     </section>
   )
 }

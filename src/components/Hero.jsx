@@ -7,15 +7,15 @@ import { APP_URL, SIGNUP_URL, heroWords } from '../data/content'
 function RotatingWord() {
   const [i, setI] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % heroWords.length), 2000)
+    const t = setInterval(() => setI((x) => (x + 1) % heroWords.length), 2600)
     return () => clearInterval(t)
   }, [])
   return (
     <span className="relative inline-flex h-[1.15em] overflow-hidden align-bottom">
       <AnimatePresence mode="wait">
         <motion.span key={heroWords[i]} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-gradient-to-r from-brand via-rose-600 to-amber-500 bg-clip-text text-transparent">
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="logo-text logo-text-still">
           {heroWords[i]}
         </motion.span>
       </AnimatePresence>

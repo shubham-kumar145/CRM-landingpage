@@ -3,7 +3,7 @@
 
 export const APP_URL = 'https://crm-saas.asynk.in/login'
 export const SIGNUP_URL = 'https://crm-saas.asynk.in/'
-export const CONTACT_EMAIL = 'sales@asynk.in' // TODO: change to your real sales / support email
+export const CONTACT_EMAIL = 'sales@asynk.in' // demo requests are emailed here
 
 export const nav = [
   { label: 'Why Beas', href: '#why' },
@@ -113,8 +113,8 @@ export const appModules = [
 ]
 
 // Real screenshots for the product tour
-// Product tour tabs, in display order. Entries marked `pending` are hidden until their screenshot exists.
-const tourAll = [
+// Product tour tabs, in display order.
+export const tour = [
   { id: 'dash', label: 'Dashboard', icon: 'dashboard', src: '/screens/tour/dashboard.webp', caption: 'Live KPIs, cashflow and receivables with company, warehouse, customer and supplier filters.',
     size: [1695, 948],
     spots: [
@@ -130,11 +130,26 @@ const tourAll = [
       { box: [353, 494, 1173, 804], title: "Cashflow", text: "Money coming in and going out, day by day." },
       { box: [1189, 494, 1671, 804], title: "Receivables vs Payables", text: "What customers owe you and what you owe suppliers, including overdue amounts." },
     ] },
-  // Waiting for screenshots: drop the image in public/screens/ and remove `pending: true`
-  { id: 'customer', label: 'Customer Detail Page', icon: 'users', src: '/screens/customer-detail.webp', pending: true,
-    caption: 'Everything about a customer in one place: contact details, orders, invoices, payments and dues.' },
-  { id: 'order', label: 'Order Detail Page', icon: 'cart', src: '/screens/order-detail.webp', pending: true,
-    caption: 'Every order with its items, delivery status, invoice and payment history.' },
+  { id: 'customer', label: 'Customer Detail Page', icon: 'users', src: '/screens/tour/customers.webp', maxScale: 1.6, fullSize: true,
+    size: [1628, 902],
+    spots: [
+      { box: [20, 160, 1607, 337], title: "Customer Summary", text: "Total, active and inactive customers, and the total amount outstanding." },
+      { box: [687, 383, 1395, 429], title: "Search, Filter & Import", text: "Find any customer, filter or export the list, or import customers in bulk." },
+      { box: [1405, 383, 1581, 429], title: "Add Customer", text: "Add a new customer." },
+      { box: [722, 469, 1162, 901], title: "Sales Officer, Orders & Visits", text: "Who looks after each customer, when they last ordered and when they were last visited." },
+      { box: [1166, 469, 1425, 901], title: "Outstanding & Status", text: "See which customers owe you money and who is active." },
+    ],
+    caption: 'Every customer with their contact person, location, sales officer, last order, last visit and outstanding balance.' },
+  { id: 'order', label: 'Order Detail Page', icon: 'cart', src: '/screens/tour/orders.webp', maxScale: 1.6, fullSize: true,
+    size: [1628, 878],
+    spots: [
+      { box: [20, 158, 1607, 320], title: "Order Summary", text: "Total, draft and confirmed orders, and the total order value." },
+      { box: [713, 366, 1421, 411], title: "Search, Filter & Import", text: "Find any order, filter or export the list, or import orders in bulk." },
+      { box: [1431, 366, 1581, 411], title: "New Order", text: "Create a new sales order." },
+      { box: [705, 451, 975, 877], title: "Order & Payment Status", text: "See which orders are confirmed or completed, and which are paid or pending." },
+      { box: [988, 451, 1420, 877], title: "Delivery", text: "How each order is delivered, its delivery status and the delivery partner." },
+    ],
+    caption: 'Every order with its items, total, payment status, delivery status and delivery partner.' },
   { id: 'invoices', label: 'Invoices', icon: 'invoice', src: '/screens/tour/invoices.webp', caption: 'GST-ready invoices with payment status, due dates and online payment links for customers.',
     size: [1628, 907],
     spots: [
@@ -196,8 +211,6 @@ const tourAll = [
       { box: [969, 209, 1617, 621], title: "Live Preview", text: "See your changes instantly before saving." },
     ] },
 ]
-export const tour = tourAll.filter((t) => !t.pending)
-
 // "Smart rules built in" — from the app's Help & FAQ
 export const smarts = [
   { icon: 'box', title: 'Stock reservation', text: 'Confirming an order reserves stock so it can never be double-sold.' },

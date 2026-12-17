@@ -19,6 +19,36 @@
   .donut::before { content: ''; width: 66%; height: 66%; border-radius: 9999px; background: #fff; }
 }
 
+/* Butterfly logo colours: sky blue, green, orange.
+   Plain CSS on purpose, with a solid colour first, so this text and these buttons can never turn invisible. */
+:root { --logo-loop: linear-gradient(90deg, #2496dc, #1f9d80 26%, #23a184 38%, #e75a2d 56%, #f0703f 80%, #2496dc); }
+.logo-text { color: #1f9d80; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .logo-text {
+    background: var(--logo-loop) 0 / 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    animation: logoShift 5s linear infinite;
+  }
+  /* short words show all the colours at once */
+  .logo-text-still { background: linear-gradient(90deg, #2496dc, #1f9d80 45%, #e75a2d); -webkit-background-clip: text; background-clip: text; animation: none; }
+}
+.logo-line { background: linear-gradient(90deg, #2496dc, #1f9d80 50%, #e75a2d); }
+.logo-line-down { background: linear-gradient(180deg, #2496dc, #1f9d80 50%, #e75a2d); }
+/* Deeper shades where white text sits on top */
+.logo-btn {
+  color: #fff; background: #17755f linear-gradient(90deg, #1873ae, #17755f 28%, #17755f 40%, #c54619 60%, #c54619 78%, #1873ae) 0 / 200% auto;
+  animation: logoShift 6s linear infinite; box-shadow: 0 12px 26px -10px rgba(23, 117, 95, .75);
+}
+.cta-logo { background: linear-gradient(165deg, #1769a0, #1b7a66 48%, #cb4a20 90%); }
+@media (min-width: 1024px) { .cta-logo { background: linear-gradient(100deg, #1769a0, #1b7a66 42%, #1b7a66 54%, #cb4a20 80%, #d9562c); } }
+@keyframes logoShift { to { background-position: 200% center; } }
+
+/* Book a Free Demo pop-up */
+.demo-dialog::backdrop { background: rgba(11, 20, 55, .6); backdrop-filter: blur(4px); }
+.demo-dialog[open] { animation: demoIn .3s cubic-bezier(.22, 1, .36, 1); }
+@keyframes demoIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
